@@ -4,6 +4,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    cooldown:
+      default-days: 14
     groups:
       dependencies-minor-patch:
         patterns:
@@ -15,9 +17,6 @@ updates:
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
-      - dependency-name: "sharp"
-        update-types:
-          - "version-update:semver-minor"
       - dependency-name: "@tailwindcss/typography"
         update-types:
           - "version-update:semver-minor"
