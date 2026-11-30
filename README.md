@@ -50,10 +50,10 @@ Keynote スピーカーの情報は、Astro コンポーネント内のデータ
 
 ```bash
 # パッケージのインストール
-npm install
+pnpm install
 
 # 開発サーバーの起動
-npm run dev
+pnpm dev
 ```
 
 ---
