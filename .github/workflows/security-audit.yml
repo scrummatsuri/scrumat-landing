@@ -1,10 +1,21 @@
 name: Security Audit
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     paths:
       - "package.json"
       - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".npmrc"
+      - "astro.config.mjs"
+      - "public/_headers"
+      - "public/robots.txt"
+      - "scripts/**"
+      - "src/**"
+      - ".github/dependabot.yml"
       - ".github/workflows/security-audit.yml"
   schedule:
     # 毎週月曜 00:00 UTC (09:00 JST) に実行
@@ -19,15 +30,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 12
 
       - name: Setup Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26"
           cache: "pnpm"
@@ -37,3 +50,10 @@ jobs:
 
       - name: Run security audit
         run: pnpm audit --audit-level=high
+
+      - name: Build and verify output security
+        env:
+          ASTRO_TELEMETRY_DISABLED: "1"
+        run: |
+          pnpm build
+          node scripts/verify-build-security.mjs
