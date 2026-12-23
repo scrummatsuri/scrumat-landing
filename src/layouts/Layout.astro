@@ -10,11 +10,12 @@ export interface Props {
   title: string;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.url).toString();
+const siteOrigin = Astro.site ?? Astro.url;
+const canonicalURL = new URL(Astro.url.pathname, siteOrigin).toString();
 
 const resolvedImageWithDomain = new URL(
   "/scrumatog.png",
-  Astro.url
+  siteOrigin
 ).toString();
 
 const { title } = Astro.props;
