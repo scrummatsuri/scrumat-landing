@@ -3,6 +3,11 @@
 [スクラム祭り](https://www.scrummatsuri.org)の公式ウェブサイトのソースコードです。  
 **Astro v5** と **Tailwind CSS v4** を使用して構築されています。
 
+## メンテナンス・コントリビューションについて
+
+本リポジトリは、主に日本のアジャイルコミュニティメンバーによってメンテナンスされています。  
+特に、生成 AI を用いた外部からの Pull Request やコミットにつきましては、メンテナの判断によりクローズさせていただく場合がありますので、あらかじめご了承ください。
+
 ## 技術スタック
 
 - [Astro](https://astro.build/) v5 (`@astrojs/mdx`, `@astrojs/sitemap`, `astro-icon`, `astro-seo`, `astro-navbar`)
