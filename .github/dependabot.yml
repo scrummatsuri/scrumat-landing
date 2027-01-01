@@ -14,9 +14,12 @@ updates:
           - "minor"
           - "patch"
     ignore:
+      # Astro / @astrojs/* / Tailwind CSS / Fontsource 等の破壊的変更および
+      # peerDependencies 不整合を防ぐため、メジャー更新は自動 PR 対象外とする
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+      # 0.x 系のためマイナー更新に破壊的変更が含まれる可能性があり自動 PR 対象外とする
       - dependency-name: "@tailwindcss/typography"
         update-types:
           - "version-update:semver-minor"

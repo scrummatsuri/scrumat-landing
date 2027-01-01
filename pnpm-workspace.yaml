@@ -1,6 +1,8 @@
 minimumReleaseAge: 20160
 overrides:
   domutils: ">=4.1.0"
+  # @tailwindcss/typography@0.5.20 pins postcss-selector-parser@6.0.10 (GHSA-rj75-hqrm-r3gf, GHSA-67xj-gfww-g738)
+  postcss-selector-parser: ">=6.1.6 <7.0.0"
 allowBuilds:
   esbuild: false
   sharp: false
